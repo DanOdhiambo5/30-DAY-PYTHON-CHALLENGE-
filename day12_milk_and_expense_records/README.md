@@ -1,32 +1,28 @@
 # Week 2 - Day 12: Milk Production and Expense Records
 
 ## Project Overview
-A Python program designed to help dairy farmers record daily milk production and farm expenses.
+A command-line Python exercise for collecting dairy milk production and farm expense records, then displaying totals.
 
-The program allows users to enter multiple records, store information using lists and dictionaries, calculate totals, and generate farm reports.
+Records are stored in lists of dictionaries while the program is running. This version does not yet save records permanently to a file.
 
 ## Features
 - Record morning and evening milk production.
 - Add multiple milk production records.
-- Record farm expenses.
-- Add multiple expense records.
-- Calculate total milk production.
-- Calculate total farm expenses.
-- Display detailed milk production and expense reports.
-- Generate a final farm summary.
+- Record multiple farm expenses.
+- Validate dates using the YYYY-MM-DD format.
+- Reject invalid numbers and negative quantities or expenses.
+- Require an expense description.
+- Display individual milk and expense records.
+- Calculate total milk production and total expenses.
 
 ## Python Concepts Practised
-- Lists
-- Dictionaries
-- User input (`input()`)
-- Type conversion (`float()`)
-- While loops
-- For loops
-- Conditional statements (`if`)
-- `break` statement
-- `append()` method
-- Accumulator variables (`+=`)
-- f-strings and number formatting
+- Lists and dictionaries
+- User input and type conversion
+- While loops and for loops
+- Conditional statements and break
+- Functions and return values
+- Input validation with try and except
+- Accumulator variables and f-strings
 
 ## Project Structure
 ```text
@@ -37,29 +33,22 @@ day12_milk_and_expense_records/
 
 ## Requirements
 - Python 3.x
-- Visual Studio Code or any Python editor.
+- No external packages are required.
 
 ## How to Run
-1. Open the project folder in VS Code.
-2. Open the terminal.
-3. Run:
+Open a terminal in this folder and run:
 
 ```bash
 python milk_expense_records.py
 ```
 
-## Example Output
-```text
-========== FARM SUMMARY ==========
+Enter dates in YYYY-MM-DD format. The program will ask whether you want to add more milk or expense records.
 
-Total Milk Produced: 55.00 litres
-Total Farm Expenses: KSh 2000.00
-
-Day 12 program completed successfully!
-```
+## Important Note
+Records are held in memory and will be cleared when the program closes. Saving records permanently to CSV is a possible future improvement.
 
 ## Learning Outcome
-This project provided practical experience in using Python data structures, loops, conditional statements, and calculations to develop a simple dairy farm record management system.
+Practised collecting, validating, storing, looping through, and summarising farm records using Python lists, dictionaries, loops, and functions.
 
 ---
 **30-Day Python Challenge | Week 2 | Day 12**
