@@ -1,7 +1,8 @@
 # DAY 13: DAILY AND WEEKLY FARM TOTALS
 
-# Store milk production records for different days.
-# Each dictionary represents one day's milk production.
+from datetime import date, timedelta
+
+# Sample milk records for practising daily and weekly calculations.
 milk_records = [
     {"date": "2026-11-23", "morning": 12, "evening": 10},
     {"date": "2026-11-24", "morning": 15, "evening": 12},
@@ -9,8 +10,7 @@ milk_records = [
     {"date": "2026-11-26", "morning": 16, "evening": 13},
 ]
 
-# Store farm expenses for different days.
-# Each dictionary represents one farm expense.
+# Sample farm expense records.
 expense_records = [
     {"date": "2026-11-23", "description": "Animal feeds", "amount": 500},
     {"date": "2026-11-24", "description": "Veterinary", "amount": 800},
@@ -19,91 +19,77 @@ expense_records = [
 ]
 
 
-# FUNCTION 1: Calculate total milk produced on a particular day.
+# Convert date text into date objects for reliable comparisons.
+def parse_record_date(date_text):
+    return date.fromisoformat(date_text)
+
+
+# Add milk from every record matching the selected date.
 def calculate_daily_milk(target_date):
-
     daily_total = 0
-
-    # Loop through all milk records and find the requested date.
     for record in milk_records:
-
         if record["date"] == target_date:
-
-            # Add morning and evening milk production.
-            daily_total = record["morning"] + record["evening"]
-
+            daily_total += record["morning"] + record["evening"]
     return daily_total
 
 
-# FUNCTION 2: Calculate total expenses on a particular day.
+# Add every expense recorded on the selected date.
 def calculate_daily_expenses(target_date):
-
     daily_expenses = 0
-
-    # Check every expense record for the requested date.
     for record in expense_records:
-
         if record["date"] == target_date:
-
-            # Add the expense amount to the daily total.
             daily_expenses += record["amount"]
-
     return daily_expenses
 
 
-# FUNCTION 3: Calculate total milk produced across all recorded days.
-def calculate_weekly_milk():
-
+# Add milk records within the selected Monday-to-Sunday period.
+def calculate_weekly_milk(start_date, end_date):
     weekly_total = 0
-
-    # Add morning and evening production from every record.
     for record in milk_records:
-
-        weekly_total += record["morning"] + record["evening"]
-
+        record_date = parse_record_date(record["date"])
+        if start_date <= record_date <= end_date:
+            weekly_total += record["morning"] + record["evening"]
     return weekly_total
 
 
-# FUNCTION 4: Calculate total expenses across all recorded days.
-def calculate_weekly_expenses():
-
+# Add expenses within the selected Monday-to-Sunday period.
+def calculate_weekly_expenses(start_date, end_date):
     weekly_total = 0
-
-    # Add all recorded farm expenses.
     for record in expense_records:
-
-        weekly_total += record["amount"]
-
+        record_date = parse_record_date(record["date"])
+        if start_date <= record_date <= end_date:
+            weekly_total += record["amount"]
     return weekly_total
 
 
-# FUNCTION 5: Display the daily farm report.
+# Display milk and expenses for one selected date.
 def display_daily_report(target_date):
-
-    # Get milk production and expenses for the selected date.
     milk = calculate_daily_milk(target_date)
     expenses = calculate_daily_expenses(target_date)
 
     print("\n----- DAILY FARM REPORT -----")
     print("Date:", target_date)
-    print("Milk produced:", milk, "litres")
-    print("Total expenses: KSh", expenses)
+    print(f"Milk produced: {milk:.2f} litres")
+    print(f"Total expenses: KSh {expenses:.2f}")
 
 
-# FUNCTION 6: Display the weekly farm report.
-def display_weekly_report():
+# Display totals for the Monday-to-Sunday week containing the selected date.
+def display_weekly_report(selected_date):
+    week_start = selected_date - timedelta(days=selected_date.weekday())
+    week_end = week_start + timedelta(days=6)
 
-    # Calculate total milk and expenses for all available records.
-    milk = calculate_weekly_milk()
-    expenses = calculate_weekly_expenses()
+    milk = calculate_weekly_milk(week_start, week_end)
+    expenses = calculate_weekly_expenses(week_start, week_end)
 
     print("\n----- WEEKLY FARM REPORT -----")
-    print("Total milk produced:", milk, "litres")
-    print("Total expenses: KSh", expenses)
+    print(f"Week: {week_start} to {week_end}")
+    print(f"Total milk produced: {milk:.2f} litres")
+    print(f"Total expenses: KSh {expenses:.2f}")
 
 
-# MAIN PROGRAM: Run the reports.
-selected_date = "2026-11-24"
+# Choose a date and display its daily and weekly reports.
+selected_date_text = "2026-11-24"
+selected_date = parse_record_date(selected_date_text)
 
-display_daily_report(selected_date)
-display_weekly_report()
+display_daily_report(selected_date_text)
+display_weekly_report(selected_date)
