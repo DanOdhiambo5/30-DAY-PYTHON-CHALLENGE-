@@ -1,90 +1,106 @@
 # WEEK 2 - DAY 12: MILK PRODUCTION AND EXPENSE RECORDS
 
-# BLOCK 1: Create empty lists to store milk and expense records
+from datetime import date
+
+# Store all milk and expense records while the program is running.
 milk_records = []
 expense_records = []
 
 
-# BLOCK 2: Collect multiple milk production records
+# Validate dates and accept only YYYY-MM-DD format.
+def get_valid_date(prompt):
+    while True:
+        date_text = input(prompt).strip()
+        try:
+            date.fromisoformat(date_text)
+            return date_text
+        except ValueError:
+            print("Please enter a valid date in YYYY-MM-DD format.")
+
+
+# Accept numbers that are zero or greater.
+def get_nonnegative_number(prompt):
+    while True:
+        try:
+            number = float(input(prompt))
+            if number < 0:
+                print("Please enter a value that is zero or greater.")
+                continue
+            return number
+        except ValueError:
+            print("Please enter a valid number.")
+
+
+# Collect milk production records.
 while True:
     print("\n--- MILK PRODUCTION RECORD ---")
+    record_date = get_valid_date("Enter date (YYYY-MM-DD): ")
+    morning = get_nonnegative_number("Enter morning milk production (litres): ")
+    evening = get_nonnegative_number("Enter evening milk production (litres): ")
 
-    date = input("Enter date: ")
-    morning = float(input("Enter morning milk production (litres): "))
-    evening = float(input("Enter evening milk production (litres): "))
-
-    # Store the daily milk information in a dictionary
+    # Keep each day's milk details together in one dictionary.
     milk_record = {
-        "date": date,
+        "date": record_date,
         "morning": morning,
         "evening": evening
     }
-
-    # Add the dictionary to the milk records list
     milk_records.append(milk_record)
 
-    # Ask whether the farmer wants to add another record
-    another = input("Add another milk record? (yes/no): ").lower()
-
+    another = input("Add another milk record? (yes/no): ").strip().lower()
     if another != "yes":
         break
 
 
-# BLOCK 3: Collect multiple farm expense records
+# Collect farm expense records.
 while True:
     print("\n--- FARM EXPENSE RECORD ---")
+    expense_date = get_valid_date("Enter expense date (YYYY-MM-DD): ")
 
-    date = input("Enter expense date: ")
-    expense = input("Enter expense description: ")
-    amount = float(input("Enter expense amount (KSh): "))
+    description = input("Enter expense description: ").strip()
+    while not description:
+        print("Expense description cannot be empty.")
+        description = input("Enter expense description: ").strip()
 
-    # Store expense information in a dictionary
+    amount = get_nonnegative_number("Enter expense amount (KSh): ")
+
+    # Store each expense as a separate dictionary.
     expense_record = {
-        "date": date,
-        "expense": expense,
+        "date": expense_date,
+        "expense": description,
         "amount": amount
     }
-
-    # Add the expense dictionary to the expense records list
     expense_records.append(expense_record)
 
-    # Ask whether the farmer wants to add another expense
-    another = input("Add another expense? (yes/no): ").lower()
-
+    another = input("Add another expense? (yes/no): ").strip().lower()
     if another != "yes":
         break
 
 
-# BLOCK 4: Calculate total milk production across all records
+# Calculate total milk from all collected records.
 total_milk = 0
-
 for record in milk_records:
     total_milk += record["morning"] + record["evening"]
 
 
-# BLOCK 5: Calculate total expenses across all records
+# Calculate total expenses from all collected records.
 total_expenses = 0
-
 for record in expense_records:
     total_expenses += record["amount"]
 
 
-# BLOCK 6: Display individual milk production records
+# Display each milk production record.
 print("\n========== MILK PRODUCTION REPORT ==========")
-
 for record in milk_records:
     daily_total = record["morning"] + record["evening"]
-
     print(f"Date: {record['date']}")
-    print(f"Morning: {record['morning']} litres")
-    print(f"Evening: {record['evening']} litres")
-    print(f"Daily Total: {daily_total} litres")
+    print(f"Morning: {record['morning']:.2f} litres")
+    print(f"Evening: {record['evening']:.2f} litres")
+    print(f"Daily Total: {daily_total:.2f} litres")
     print("----------------------------------")
 
 
-# BLOCK 7: Display individual farm expense records
+# Display each farm expense record.
 print("\n========== FARM EXPENSE REPORT ==========")
-
 for record in expense_records:
     print(f"Date: {record['date']}")
     print(f"Expense: {record['expense']}")
@@ -92,12 +108,8 @@ for record in expense_records:
     print("----------------------------------")
 
 
-# BLOCK 8: Display the final farm summary
+# Display the final totals.
 print("\n========== FARM SUMMARY ==========")
-
 print(f"Total Milk Produced: {total_milk:.2f} litres")
 print(f"Total Farm Expenses: KSh {total_expenses:.2f}")
-
-
-# BLOCK 9: Confirm successful program completion
 print("\nDay 12 program completed successfully!")
