@@ -39,3 +39,13 @@ The sample records are hard-coded for practice. The weekly report now filters re
 
 ## What I Learned
 I practised using functions and loops to calculate totals, and using dates to select records belonging to a particular day or week.
+## How to Run
+
+1. Open PowerShell in the challenge repository.
+2. Run the following command:
+
+```powershell
+python day13_daily_weekly_totals\daily_weekly_totals.py
+```
+
+3. The program displays the daily and weekly milk production and expense totals.
