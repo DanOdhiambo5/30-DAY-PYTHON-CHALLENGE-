@@ -50,5 +50,25 @@ Records are held in memory and will be cleared when the program closes. Saving r
 ## Learning Outcome
 Practised collecting, validating, storing, looping through, and summarising farm records using Python lists, dictionaries, loops, and functions.
 
+## How to Run
+
+1. Open PowerShell in the main challenge repository.
+2. Run the following command:
+
+```powershell
+python day12_milk_and_expense_records\milk_expense_records.py
+```
+
+3. Follow the prompts to enter milk production records and farm expenses.
+4. The program will calculate and display the totals.
+
+## Important Notes
+
+- Dates must use the YYYY-MM-DD format.
+- Milk quantities and expenses cannot be negative.
+- You can enter multiple milk production records and expenses.
+- Records are stored in memory and are not saved after the program exits.
+- No external Python packages are required.
+
 ---
 **30-Day Python Challenge | Week 2 | Day 12**
